@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs" xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Name="PilotSound" Manufacturer="Learning Machines LLC" Version="$(var.Version)" UpgradeCode="EE53D3E5-D0AE-40F9-808D-9417FDEBF61A" Scope="perUserOrMachine" Compressed="yes" Language="1033">
+    <SummaryInformation Description="PilotSound digital audio workstation" Manufacturer="Learning Machines LLC" />
+    <?include $(sys.SOURCEFILEDIR)install-policy.wxi?>
+    <!-- Same-version upgrades let successive pre-releases of one X.Y.Z replace each other
+         (MSI versions are numeric, so 1.2.3-rc.1 and 1.2.3-rc.2 are both 1.2.3). -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of PilotSound is already installed." />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+
+    <Icon Id="PilotsoundIcon.ico" SourceFile="$(var.IconPath)" />
+    <Property Id="ARPPRODUCTICON" Value="PilotsoundIcon.ico" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/storytold/soundcraft" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/storytold/soundcraft" />
+    <Property Id="ARPHELPLINK" Value="https://github.com/storytold" />
+
+    <StandardDirectory Id="ProgramFiles6432Folder">
+      <Directory Id="CraftSuiteFolder" Name="DeskPilot">
+        <Directory Id="INSTALLFOLDER" Name="PilotSound" />
+      </Directory>
+    </StandardDirectory>
+    <StandardDirectory Id="ProgramMenuFolder" />
+
+    <Feature Id="Main" Title="PilotSound" Level="1">
+      <ComponentGroupRef Id="PilotsoundFiles" />
+    </Feature>
+  <ui:WixUI Id="WixUI_InstallDir" InstallDirectory="INSTALLFOLDER" />
+    <UI>
+      <Publish Dialog="WelcomeDlg" Control="Next" Event="NewDialog" Value="InstallDirDlg" Order="2" Condition="NOT Installed" />
+      <Publish Dialog="InstallDirDlg" Control="Back" Event="NewDialog" Value="WelcomeDlg" Order="2" Condition="NOT Installed" />
+    </UI>
+  </Package>
+
+  <Fragment>
+    <ComponentGroup Id="PilotsoundFiles" Directory="INSTALLFOLDER">
+      <Component Id="PilotsoundNotice">
+        <File Id="PilotsoundNoticeFile" Source="$(var.BinDir)\NOTICE" KeyPath="yes" />
+      </Component>
+      <Component Id="PilotsoundApp" Guid="091136D7-205E-41A8-9D27-5E231F7CBBD4">
+        <File Id="PilotsoundExe" Source="$(var.BinDir)\pilotsound.exe" KeyPath="yes">
+          <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder" Name="PilotSound" Description="PilotSound digital audio workstation" WorkingDirectory="INSTALLFOLDER" Advertise="yes" Icon="PilotsoundIcon.ico" IconIndex="0" />
+        </File>
+
+        <!-- .scraft: PilotSound's own session format; PilotSound is its default app. -->
+        <ProgId Id="PilotSound.Session" Description="PilotSound Session" Icon="PilotsoundExe" IconIndex="0">
+          <Extension Id="scraft" ContentType="application/x-pilotsound-session">
+            <Verb Id="open" Command="Open" TargetFile="PilotsoundExe" Argument="&quot;%1&quot;" />
+          </Extension>
+        </ProgId>
+        <!-- Audio and MIDI files: offered under "Open with" (imported into a session), never forced
+             as the default. -->
+        <ProgId Id="PilotSound.Audio" Description="Audio File" Icon="PilotsoundExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\PilotSound.Audio\shell\open\command" Value="&quot;[#PilotsoundExe]&quot; &quot;%1&quot;" Type="string" />
+        <ProgId Id="PilotSound.Midi" Description="MIDI File" Icon="PilotsoundExe" IconIndex="0" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\PilotSound.Midi\shell\open\command" Value="&quot;[#PilotsoundExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.wav\OpenWithProgids" Name="PilotSound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.aif\OpenWithProgids" Name="PilotSound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.aiff\OpenWithProgids" Name="PilotSound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.flac\OpenWithProgids" Name="PilotSound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.mp3\OpenWithProgids" Name="PilotSound.Audio" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.mid\OpenWithProgids" Name="PilotSound.Midi" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\.midi\OpenWithProgids" Name="PilotSound.Midi" Value="" Type="string" />
+
+        <!-- "Open with" app list and the Run dialog (Win+R "pilotsound"). -->
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe" Name="FriendlyAppName" Value="PilotSound" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe\shell\open\command" Value="&quot;[#PilotsoundExe]&quot; &quot;%1&quot;" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe\SupportedTypes" Name=".scraft" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe\SupportedTypes" Name=".wav" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe\SupportedTypes" Name=".aif" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe\SupportedTypes" Name=".aiff" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe\SupportedTypes" Name=".flac" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe\SupportedTypes" Name=".mp3" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe\SupportedTypes" Name=".mid" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Classes\Applications\pilotsound.exe\SupportedTypes" Name=".midi" Value="" Type="string" />
+        <RegistryValue Root="HKMU" Key="Software\Microsoft\Windows\CurrentVersion\App Paths\pilotsound.exe" Value="[#PilotsoundExe]" Type="string" />
+      <RegistryValue Root="HKMU" Key="Software\PilotSound" Name="InstallDir" Value="[INSTALLFOLDER]" Type="string" />
+      </Component>
+
+      <Component Id="PilotsoundCli" Guid="4552049A-C2F0-4AB0-BAE6-A62C3348F4B4">
+        <File Id="PilotsoundCliExe" Source="$(var.BinDir)\pilotsound-cli.exe" KeyPath="yes" />
+      </Component>
+    </ComponentGroup>
+  </Fragment>
+</Wix>

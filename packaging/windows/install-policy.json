@@ -1,0 +1,141 @@
+{
+  "id": "pilotsound",
+  "name": "PilotSound",
+  "upgradeCode": "EE53D3E5-D0AE-40F9-808D-9417FDEBF61A",
+  "sources": [
+    "pilotsound.wxs"
+  ],
+  "icon": "assets/app-icon/pilotsound.ico",
+  "localization": [],
+  "extensions": [
+    "UI"
+  ],
+  "payloads": [
+    "NOTICE",
+    "pilotsound-cli.exe",
+    "pilotsound.exe"
+  ],
+  "registry": [
+    [
+      "-1",
+      "Software\\Classes\\PilotSound.Audio\\shell\\open\\command",
+      "",
+      "\"[#PilotsoundExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\PilotSound.Midi\\shell\\open\\command",
+      "",
+      "\"[#PilotsoundExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.wav\\OpenWithProgids",
+      "PilotSound.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.aif\\OpenWithProgids",
+      "PilotSound.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.aiff\\OpenWithProgids",
+      "PilotSound.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.flac\\OpenWithProgids",
+      "PilotSound.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.mp3\\OpenWithProgids",
+      "PilotSound.Audio",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.mid\\OpenWithProgids",
+      "PilotSound.Midi",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\.midi\\OpenWithProgids",
+      "PilotSound.Midi",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe",
+      "FriendlyAppName",
+      "PilotSound"
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe\\shell\\open\\command",
+      "",
+      "\"[#PilotsoundExe]\" \"%1\""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe\\SupportedTypes",
+      ".scraft",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe\\SupportedTypes",
+      ".wav",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe\\SupportedTypes",
+      ".aif",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe\\SupportedTypes",
+      ".aiff",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe\\SupportedTypes",
+      ".flac",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe\\SupportedTypes",
+      ".mp3",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe\\SupportedTypes",
+      ".mid",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Classes\\Applications\\pilotsound.exe\\SupportedTypes",
+      ".midi",
+      ""
+    ],
+    [
+      "-1",
+      "Software\\Microsoft\\Windows\\CurrentVersion\\App Paths\\pilotsound.exe",
+      "",
+      "[#PilotsoundExe]"
+    ]
+  ],
+  "mode": "dualScope"
+}

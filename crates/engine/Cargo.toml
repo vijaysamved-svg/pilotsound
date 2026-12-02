@@ -1,0 +1,41 @@
+[package]
+name = "pilotsound-engine"
+description = "PilotSound command engine: commands, undo, editing operations, import/export, bounce, parity catalog"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+repository.workspace = true
+
+[dependencies]
+pilotsound-interchange.workspace = true
+craft-score.workspace = true
+craft-xml.workspace = true
+pilotsound-time.workspace = true
+craft-audio.workspace = true
+craft-scraft-format.workspace = true
+pilotsound-midi.workspace = true
+pilotsound-dsp.workspace = true
+pilotsound-clap-host.workspace = true
+pilotsound-vst3-host.workspace = true
+pilotsound-au-host.workspace = true
+pilotsound-model.workspace = true
+pilotsound-mix.workspace = true
+pilotsound-video.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+thiserror.workspace = true
+log.workspace = true
+craft-docpath.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+winsafe = { version = "0.0.29", features = ["kernel"] }
+
+[dev-dependencies]
+cfb.workspace = true
+craft-aaf.workspace = true
+proptest.workspace = true
+zip.workspace = true
+
+[lints]
+workspace = true
