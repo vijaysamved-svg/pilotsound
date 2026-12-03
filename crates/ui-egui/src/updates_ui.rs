@@ -260,6 +260,8 @@ mod tests {
 
         // The same frames on a Stable launch do reach the feed, so the assertions above are the gate.
         let mut stable = SoundApp::new(pilotsound_engine::Engine::default(), None, Services::default());
+        // DeskPilot Studio turns the updater off by default; the machinery still works when a build enables it.
+        stable.set_update_services_for_test(true);
         let counted = asked.clone();
         stable.updates_rt.updater = Updater::new(&crate::UPDATE_APP, "0.20.1")
             .with_source(Arc::new(move || {
@@ -281,6 +283,13 @@ mod tests {
         let _ = std::fs::remove_dir_all(dir);
     }
 
+    /// DeskPilot Studio: PilotSound is updated with the Studio, so the online updater is off by default.
+    #[test]
+    fn deskpilot_build_has_the_online_updater_off() {
+        let app = SoundApp::new(pilotsound_engine::Engine::default(), None, Services::default());
+        assert!(!app.updates_rt.stable_services);
+    }
+
     /// The first start after an update says so in the result dialog, which stays until the user closes it.
     #[test]
     fn the_first_start_after_an_update_reports_it_until_closed() {
@@ -289,6 +298,7 @@ mod tests {
         std::fs::create_dir_all(&paths.data).unwrap();
         std::fs::write(paths.data.join("self-update-done.txt"), "v0.2.0").unwrap();
         let mut app = SoundApp::new(pilotsound_engine::Engine::default(), None, Services::default());
+        app.set_update_services_for_test(true); // the machinery, enabled on purpose (off by default in DeskPilot Studio)
         app.updates_rt.updater =
             Updater::new(&crate::UPDATE_APP, "0.2.0").with_source(Arc::new(|| Ok(None))).with_pins_path(dir.join("pins.json")).with_paths(paths);
         app.set_startup_update_check(true);

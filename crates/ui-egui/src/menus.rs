@@ -933,7 +933,8 @@ mod tests {
     #[test]
     fn a_nightly_launch_refuses_the_update_check_command() {
         let mut app = SoundApp::new(pilotsound_engine::Engine::default(), None, Services::default());
-        // Stable, the tests' launch identity, still queues the check.
+        // With the updater enabled on purpose (it is off by default in DeskPilot Studio), the check is queued.
+        app.set_update_services_for_test(true);
         assert!(app.run("app.checkForUpdates", json!({})).is_ok());
 
         app.set_update_services_for_test(false);
