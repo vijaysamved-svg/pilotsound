@@ -50,10 +50,6 @@ logos have been removed; nothing here is made, sponsored or endorsed by the ArtC
   <sub>The Edit window: tracks, waveforms, MIDI, rulers, markers and the transport, playing the built-in demo song (every sound in it is synthesised by PilotSound itself).</sub>
 </p>
 
-> [!NOTE]
-> **DeskPilot is a community of artists from all walks of life.** Painters, photographers,
-> filmmakers, illustrators, designers, animators, hobbyists, and people who picked up a pencil
-> last week. If you make things, you're one of us. **[Come say hi on Discord](https://github.com/storytold).**
 
 <p align="center">
   <a href="#what-it-does">What it does</a> ·
@@ -290,7 +286,7 @@ and our effort estimates are in [`ROADMAP.md`](ROADMAP.md); the full assessment 
 [`docs/target-app-parity.md`](docs/target-app-parity.md), the ranked list of what's missing in
 [`docs/gaps.md`](docs/gaps.md), and the menu-by-menu comparison in
 [`docs/parity-checklist.md`](docs/parity-checklist.md). Bug reports and wish lists are
-very welcome, in the issues or on Discord.
+
 
 ## Downloads
 
@@ -408,26 +404,6 @@ stand on its own.
 And [**DeskPilot**](https://github.com/storytold) itself, our AI image and video studio for artists who want real control.
 
 <br>
-
-<p align="center">
-  <a href="https://github.com/storytold"></a>
-</p>
-
-<h3 align="center">Come make things with us</h3>
-
-<p align="center">
-  Our Discord is where artists of every kind hang out: people who paint, shoot, draw, cut film,
-  set type, and people still figuring out what they like to make. Share what you're working on,
-  ask for help, tell us what's broken, or tell us what you wish these tools could do.
-  Whatever your medium and however long you've been at it, you're welcome here.
-</p>
-
-<p align="center">
-  <a href="https://github.com/storytold"><b>discord.gg/deskpilot</b></a> ·
-  <a href="https://github.com/storytold">github.com/storytold</a> ·
-  <a href="https://github.com/storytold">The DeskPilot apps</a> ·
-  <a href="https://github.com/storytold/soundcraft">PilotSound</a>
-</p>
 
 ## License and credits
 
