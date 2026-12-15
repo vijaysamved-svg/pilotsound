@@ -321,12 +321,12 @@ class NightlyEnabledCallers(unittest.TestCase):
     """Producer and signer run only in their exact context, for the reviewed manual actor."""
 
     GUARDS = {
-        "nightly.yml": "github.repository == 'storytold/pilotsound' && github.ref == 'refs/heads/main' && "
+        "nightly.yml": "github.repository == 'vijaysamved-svg/pilotsound' && github.ref == 'refs/heads/main' && "
                        "github.ref_type == 'branch' && (github.event_name == 'schedule' || "
                        "github.event_name == 'workflow_dispatch')",
-        "nightly-sign.yml": "github.repository == 'storytold/pilotsound' && github.event_name == 'workflow_dispatch' && "
+        "nightly-sign.yml": "github.repository == 'vijaysamved-svg/pilotsound' && github.event_name == 'workflow_dispatch' && "
                             "github.ref == 'refs/heads/nightly-signer' && github.ref_type == 'branch'",
-        "nightly-dispatch.yml": "github.repository == 'storytold/pilotsound' && github.event_name == 'workflow_run'",
+        "nightly-dispatch.yml": "github.repository == 'vijaysamved-svg/pilotsound' && github.event_name == 'workflow_run'",
     }
 
     def test_enabled_jobs_keep_exact_context_guards(self):
@@ -398,7 +398,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
                     "max_artifact_bytes", "platforms"}
         self.assertEqual(set(self.policy), expected)
         self.assertEqual(self.policy["schema"], "craft-nightly-release-policy/v3")
-        self.assertEqual(self.policy["repository"], "storytold/pilotsound")
+        self.assertEqual(self.policy["repository"], "vijaysamved-svg/pilotsound")
         self.assertEqual(self.policy["release_branch"], SIGNER_BRANCH, "the signer runs on its dedicated branch")
         self.assertIs(type(self.policy["repository_id"]), int)
         self.assertGreater(self.policy["repository_id"], 0)
@@ -436,7 +436,7 @@ class NightlyInstalledPolicy(unittest.TestCase):
         candidate = self.policy["candidate_policy"]
         self.assertEqual(set(candidate), {"schema", "epoch", "repository", "branch", "required_workflows", "sonar"})
         self.assertEqual(candidate["schema"], "craft-nightly-candidate-policy/v3")
-        self.assertEqual((candidate["repository"], candidate["branch"]), ("storytold/pilotsound", "main"))
+        self.assertEqual((candidate["repository"], candidate["branch"]), ("vijaysamved-svg/pilotsound", "main"))
         self.assertTrue(isinstance(candidate["epoch"], str) and 0 < len(candidate["epoch"]) <= 128)
         rows = candidate["required_workflows"]
         self.assertTrue(rows)
@@ -797,7 +797,7 @@ class NightlySignerBranchTrustClosure(unittest.TestCase):
     def test_signer_guard_and_policy_name_the_same_branch(self):
         sign = (ROOT / ".github/workflows/nightly-sign.yml").read_text()
         (_, guard), = job_conditions(sign.split("\njobs:\n", 1)[1])
-        expected = ("github.repository == 'storytold/pilotsound' && github.event_name == 'workflow_dispatch'"
+        expected = ("github.repository == 'vijaysamved-svg/pilotsound' && github.event_name == 'workflow_dispatch'"
                     " && github.ref == 'refs/heads/" + SIGNER_BRANCH + "' && github.ref_type == 'branch'")
         self.assertEqual(" ".join(guard.split()), expected,
                          "the signer guard is exactly the reviewed repository, dispatch and signer-branch expression")
@@ -812,7 +812,7 @@ class NightlySignerBranchTrustClosure(unittest.TestCase):
         self.assertIn("branches: [main]", dispatch)
         self.assertIn("\npermissions: {}\n", dispatch)
         self.assertIn("'ref': 'refs/heads/" + SIGNER_BRANCH + "'", dispatch)
-        self.assertIn("https://api.github.com/repos/storytold/pilotsound/actions/workflows/nightly-sign.yml/dispatches",
+        self.assertIn("https://api.github.com/repos/vijaysamved-svg/pilotsound/actions/workflows/nightly-sign.yml/dispatches",
                       dispatch)
         assert_caller_secrets(dispatch, "dispatch", set())
         policy = json.loads(INSTALLED_POLICY.read_text())

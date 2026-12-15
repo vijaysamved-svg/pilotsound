@@ -1333,7 +1333,7 @@ Acceptance for the whole migration:
 
 The user clarified that reviewed plans remain local and implementation proceeds before publication. The earlier requirement to publish/land this plan first is superseded; pushes and PR publication still require explicit approval.
 
-Canonical `storytold/pilotsound` `main` resolved to `d47abe484d4f9ef0cc9f8e872e0b3880a61a4588` when the owned checkout was fast-forwarded on 2026-10-23. Earlier baseline SHAs and line anchors above are retained as historical review evidence.
+Canonical `vijaysamved-svg/pilotsound` `main` resolved to `d47abe484d4f9ef0cc9f8e872e0b3880a61a4588` when the owned checkout was fast-forwarded on 2026-10-23. Earlier baseline SHAs and line anchors above are retained as historical review evidence.
 
 Current local implementation update (2026-10-24): the owned worktree `HEAD` is
 `6b84a4f0461f2467402eafe41dcc708c369fb045` on `codex/egui-037-pilotsound-20261023`, with the

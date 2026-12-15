@@ -1,6 +1,6 @@
 {
   "schema": "craft-nightly-release-policy/v3",
-  "repository": "storytold/pilotsound",
+  "repository": "vijaysamved-svg/pilotsound",
   "repository_id": 1408486424,
   "producer_workflow_id": 429730684,
   "producer_workflow_path": ".github/workflows/nightly.yml",
@@ -20,7 +20,7 @@
   "candidate_policy": {
     "schema": "craft-nightly-candidate-policy/v3",
     "epoch": "pilotsound-nightly-20261124",
-    "repository": "storytold/pilotsound",
+    "repository": "vijaysamved-svg/pilotsound",
     "branch": "main",
     "required_workflows": [
       {

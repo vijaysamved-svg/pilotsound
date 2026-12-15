@@ -84,7 +84,7 @@ if (-not $haveCert -and -not $haveAzure) {
 }
 
 $script:SignTool = Find-SignTool
-$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'PilotSound', '/du', 'https://github.com/storytold/soundcraft')
+$common = @('sign', '/v', '/fd', 'SHA256', '/td', 'SHA256', '/d', 'PilotSound', '/du', 'https://github.com/vijaysamved-svg/pilotsound')
 $tmp = Join-Path ([IO.Path]::GetTempPath()) "pilotsound-sign-$([IO.Path]::GetRandomFileName())"
 New-Item -ItemType Directory -Path $tmp | Out-Null
 

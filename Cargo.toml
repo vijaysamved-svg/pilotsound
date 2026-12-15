@@ -8,7 +8,7 @@ version = "0.21.0"
 edition = "2024"
 license = "MIT OR Apache-2.0"
 rust-version = "1.95"
-repository = "https://github.com/storytold/soundcraft"
+repository = "https://github.com/vijaysamved-svg/pilotsound"
 
 [workspace.dependencies]
 craft-score = { git = "https://github.com/vijaysamved-svg/pilot-libs", rev = "c32ef23f18b1964327c35d206a976cdb5e0f037c" }

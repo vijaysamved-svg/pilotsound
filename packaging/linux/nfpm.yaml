@@ -14,7 +14,7 @@ section: sound
 priority: optional
 maintainer: ${PILOTSOUND_MAINTAINER}
 vendor: Learning Machines LLC
-homepage: https://github.com/storytold/soundcraft
+homepage: https://github.com/vijaysamved-svg/pilotsound
 license: MIT OR Apache-2.0
 description: |-
   Open-source, native digital audio workstation. Record, edit and mix

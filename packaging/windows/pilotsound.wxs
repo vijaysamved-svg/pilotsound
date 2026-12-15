@@ -10,8 +10,8 @@
 
     <Icon Id="PilotsoundIcon.ico" SourceFile="$(var.IconPath)" />
     <Property Id="ARPPRODUCTICON" Value="PilotsoundIcon.ico" />
-    <Property Id="ARPURLINFOABOUT" Value="https://github.com/storytold/soundcraft" />
-    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/storytold/soundcraft" />
+    <Property Id="ARPURLINFOABOUT" Value="https://github.com/vijaysamved-svg/pilotsound" />
+    <Property Id="ARPURLUPDATEINFO" Value="https://github.com/vijaysamved-svg/pilotsound" />
     <Property Id="ARPHELPLINK" Value="https://github.com/storytold" />
 
     <StandardDirectory Id="ProgramFiles6432Folder">

@@ -26,10 +26,10 @@
   <launchable type="desktop-id">com.deskpilot.pilotsound.desktop</launchable>
   <icon type="stock">com.deskpilot.pilotsound</icon>
   <!-- Only url types known to appstream 0.15 (Ubuntu 22.04, where CI validates): no vcs-browser. -->
-  <url type="homepage">https://github.com/storytold/soundcraft</url>
-  <url type="bugtracker">https://github.com/storytold/soundcraft/issues</url>
-  <url type="help">https://github.com/storytold/soundcraft</url>
-  <url type="contact">https://github.com/storytold</url>
+  <url type="homepage">https://github.com/vijaysamved-svg/pilotsound</url>
+  <url type="bugtracker">https://github.com/vijaysamved-svg/pilotsound/issues</url>
+  <url type="help">https://github.com/vijaysamved-svg/pilotsound</url>
+  <url type="contact">https://github.com/vijaysamved-svg</url>
   <categories>
     <category>AudioVideo</category>
     <category>Audio</category>
@@ -44,7 +44,7 @@
   <screenshots>
     <screenshot type="default">
       <caption>Mixer with channel strips, sends, faders and an equalizer</caption>
-      <image type="source" width="2400" height="1500">https://raw.githubusercontent.com/storytold/pilotsound/main/docs/images/mix.png</image>
+      <image type="source" width="2400" height="1500">https://raw.githubusercontent.com/vijaysamved-svg/pilotsound/main/docs/images/mix.png</image>
     </screenshot>
   </screenshots>
   <branding>
