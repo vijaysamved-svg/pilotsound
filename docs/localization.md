@@ -5,9 +5,7 @@ is the key: the strings in the code are what the catalogs translate, so a missin
 back to readable English instead of an empty label. Catalogs are compiled into the binary; a
 release has no catalog files to install or find, and the web build carries them too.
 
-This page describes the mechanism. For the Chinese catalog itself see
-[`localization-zh-hans.md`](localization-zh-hans.md); for terminology see
-[`i18n/glossary.md`](i18n/glossary.md); for coverage against the incumbent see
+This page describes the mechanism. For coverage against the incumbent see
 [`localization-parity.md`](localization-parity.md).
 
 ## Supported languages
@@ -15,7 +13,6 @@ This page describes the mechanism. For the Chinese catalog itself see
 | Language | Code | Catalog | Notes |
 |---|---|---|---|
 | English (source) | `en` | — (the strings live in the code) | fallback for every catalog |
-| 简体中文 — Simplified Chinese | `zh-Hans` | [`crates/ui-egui/locales/zh-Hans/mod.rs`](../crates/ui-egui/locales/zh-Hans/mod.rs) | generated from [`zh-hans.tsv`](../crates/ui-egui/src/i18n/zh-hans.tsv) |
 | Português (Brasil) — Portuguese (Brazil) | `pt-BR` | [`crates/ui-egui/locales/pt-BR/mod.rs`](../crates/ui-egui/locales/pt-BR/mod.rs) | hand-written |
 
 The registry is the `Language` enum in
@@ -37,20 +34,8 @@ English source name the menu draws through the catalog.
 
 Values built at run time (file, track and device names), command ids, menu paths used for lookup,
 preference keys and values, file formats, the control protocol and third-party plugin names are
-never translated. Engine diagnostics are English in the zh-Hans catalog by design; pt-BR carries
+never translated. pt-BR carries
 error templates.
-
-The zh-Hans module is generated: edit
-[`crates/ui-egui/src/i18n/zh-hans.tsv`](../crates/ui-egui/src/i18n/zh-hans.tsv) (one row per
-string, `context<TAB>English<TAB>translation`) and rerun
-
-```sh
-python3 docs/i18n/tools/gen_zh_hans_locale.py          # rewrite the locale module
-python3 docs/i18n/tools/gen_zh_hans_locale.py --check  # fail when it is out of date
-```
-
-The TSV is also the file `storytold/craft-i18n`'s `tools/sync_app.py` reads, so the catalog can move
-to the shared repository when PilotSound takes that step.
 
 ## Choosing the language
 
@@ -58,7 +43,7 @@ to the shared repository when PilotSound takes that step.
 the choice is a global preference saved with the UI state:
 
 ```sh
-pilotsound-cli run --demo --cmd 'ui.language={"language":"zh-Hans"}'
+pilotsound-cli run --demo --cmd 'ui.language={"language":"fr"}'
 ```
 
 With no parameter, `ui.language` reports the current language; an unknown tag is an error. In the
@@ -95,7 +80,7 @@ egui's bundled faces carry no Han glyphs, so the interface needs a CJK fallback
 - every catalog entry parses, keys are unique and translations keep the English placeholders;
 - every string passed to `localization::text` / `localized_format!` in `crates/ui-egui/src` has an
   entry in every shipped catalog, and every reference menu label is translated;
-- the bundled web face draws the whole zh-Hans catalog in every family and stays inside its 2 MiB
+- the bundled web face stays inside its 2 MiB
   budget;
 - with a system Han font installed, every family draws Chinese text.
 

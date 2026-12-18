@@ -341,11 +341,11 @@ mod tests {
         }
     }
 
-    /// Under a Chinese interface every family that resolved both faces puts Han before Hangul, so
+    /// Under a non-Korean interface every family that resolved both faces puts Han before Hangul, so
     /// Chinese text never draws in Korean-styled shapes.
     #[test]
-    fn chinese_interface_puts_han_before_hangul_in_every_family() {
-        let _language = crate::localization::enter(crate::localization::Language::SimplifiedChinese);
+    fn non_korean_interface_puts_han_before_hangul_in_every_family() {
+        let _language = crate::localization::enter(crate::localization::Language::English);
         let defs = definitions(true);
         let mut compared = 0;
         for (family, family_fonts) in &defs.families {
@@ -361,45 +361,10 @@ mod tests {
         }
     }
 
-    /// The web fallback chain (egui defaults + the bundled face) draws the entire zh-Hans catalog in
-    /// every family: the property that keeps the browser build free of boxes.
-    #[test]
-    fn bundled_web_font_draws_the_zh_hans_catalog_in_every_family() {
-        let Some(catalog) = zh_hans_catalog() else { return };
-        let mut defs = definitions(false);
-        add_fallback(&mut defs, "web-han", FontData::from_static(BUNDLED_HAN));
-        let mut sample: Vec<char> = catalog.chars().filter(|c| !['\t', '\r', '\n'].contains(c)).collect();
-        sample.sort_unstable();
-        sample.dedup();
-        let sample: String = sample.into_iter().collect();
-        let families: Vec<FontFamily> = defs.families.keys().cloned().collect();
-        let ctx = egui::Context::default();
-        ctx.set_fonts(defs);
-        let mut output = ctx.run_ui(egui::RawInput::default(), |_| {});
-        output.textures_delta.clear();
-        for family in families {
-            let font = egui::FontId::new(13.0, family.clone());
-            let missing: Vec<char> = sample.chars().filter(|c| !ctx.fonts_mut(|fonts| fonts.has_glyphs(&font, &c.to_string()))).collect();
-            assert!(missing.is_empty(), "{family:?} cannot draw {missing:?} of the zh-Hans catalog even with the bundled web font");
-        }
-    }
-
     /// The asset must not silently grow into a full CJK font, which would bloat the web download.
     #[test]
     fn bundled_web_font_stays_within_its_size_budget() {
         const BUDGET: usize = 2 << 20; // 2 MiB
         assert!(BUNDLED_HAN.len() <= BUDGET, "the bundled web font is {} bytes; its budget is {BUDGET}", BUNDLED_HAN.len());
-    }
-
-    /// The source of the zh-Hans catalog, or `None` (skip) when it is not checked out.
-    fn zh_hans_catalog() -> Option<String> {
-        let path = concat!(env!("CARGO_MANIFEST_DIR"), "/src/i18n/zh-hans.tsv");
-        match std::fs::read_to_string(path) {
-            Ok(catalog) => Some(catalog),
-            Err(err) => {
-                eprintln!("skipping: cannot read {path}: {err}");
-                None
-            }
-        }
     }
 }

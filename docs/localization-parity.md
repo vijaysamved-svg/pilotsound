@@ -2,8 +2,11 @@
 
 > **Last reviewed:** 2026-11-13 · **Last updated:** 2026-11-28 · **Change:** minor (zh-Hans catalog covers the fixed UI strings, with a Han system-font fallback and an OFL web subset; previously minor: Spanish catalog completed, with native-speaker terminology review; previously minor: French and Spanish catalogs, partial; previously minor: pt-BR catalog completed: all fixed UI strings translated and covered by tests; native-speaker review, CJK/RTL font fallbacks and RTL script shaping still pending) · **Target:** Avid Pro Tools Ultimate 2026.4.1
 
-PilotSound defaults to English and supports selecting Brazilian Portuguese, French, Spanish and
-Simplified Chinese. The Spanish catalog covers the same fixed UI strings and engine errors as pt-BR;
+> **2026-12-18:** the Simplified Chinese (zh-Hans) interface catalog was removed; mentions of it
+> below are history. Chinese session, track and clip names still display.
+
+PilotSound defaults to English and supports selecting Brazilian Portuguese, French and Spanish.
+The Spanish catalog covers the same fixed UI strings and engine errors as pt-BR;
 the French catalog is partial (missing strings show in English). The pt-BR and zh-Hans catalogs
 cover all fixed UI strings found in the current source: command labels, menus, Appearance,
 About/Credits, Audio Health, Playback Engine, System Usage, Workspace, plugin parameter and display
@@ -27,7 +30,6 @@ when PilotSound reads it), PR #141 (bundled multilingual font fallbacks), issue 
 | Language | Code | UI strings translated | Dialogs / tooltips / help | Script support | Native review | Status | Est. to full (h) | In Pro Tools |
 |---|---|---|---|---|---|---|---:|---|
 | English | en | all (source) | ✅ | Latin ✅ | — | **full** | 0 | ✅ |
-| Simplified Chinese | zh-Hans | ✅ 100 % of fixed UI strings: menus, dialogs, buttons, tooltips, accessibility names, status bar, formatted messages | ✅ | Han ✅ (system font on the desktop, OFL subset on the web) | no | **full** | 0–4 (native review) | ✅ |
 | Spanish | es | ✅ 100 % of fixed UI strings (1,960) and engine errors (254), as pt-BR; catalog and menu-coverage tests pass | 🟡 partial | Latin ✅ | yes (es-ES, sound engineer; terminology reviewed) | full | 0–2 | ✅ |
 | Hindi | hi | 0 (0 %) | ❌ | ❌ no Devanagari font or shaping | no | none | 8–15 | ❌ |
 | Arabic | ar | 0 (0 %) | ❌ | ❌ no RTL layout, no shaping | no | none | 15–25 | ❌ |
@@ -48,17 +50,14 @@ Japanese would need their own Han faces, since the fallback list is Simplified-f
 ## Usage
 
 - Pick the language in Appearance ▸ Language, or run the `ui.language` command with
-  `{"language": "pt-BR"}` (or `"en"`, `"fr"`, `"es"`, `"zh-Hans"`); with no parameter it reports the
-  current language. Example: `pilotsound-cli run --demo --cmd 'ui.language={"language":"zh-Hans"}'`.
+  `{"language": "pt-BR"}` (or `"en"`, `"fr"`, `"es"`); with no parameter it reports the
+  current language. Example: `pilotsound-cli run --demo --cmd 'ui.language={"language":"fr"}'`.
 - The choice is a global preference saved with the UI state (like the theme); recalling a saved
   window configuration does not change it.
 - Strings missing from the catalog fall back to English, and the tests check placeholder parity,
-  duplicate keys and that every string passed to `text` / `localized_format!` has a pt-BR and a
-  zh-Hans entry.
+  duplicate keys and that every string passed to `text` / `localized_format!` has a pt-BR entry.
 - How a catalog is edited depends on how it is kept. pt-BR, fr and es are hand-written: add a
-  `"English text" => "translated text"` arm to `crates/ui-egui/locales/<tag>/mod.rs`. zh-Hans is
-  generated: add the row to `crates/ui-egui/src/i18n/zh-hans.tsv` and run
-  `python3 docs/i18n/tools/gen_zh_hans_locale.py` — never edit the generated module by hand. See
+  `"English text" => "translated text"` arm to `crates/ui-egui/locales/<tag>/mod.rs`. See
   [localization.md](localization.md).
 
 ## Revision history
